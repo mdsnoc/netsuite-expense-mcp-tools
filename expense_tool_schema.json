@@ -1,0 +1,157 @@
+{
+  "tools": [
+    {
+      "name": "searchExpenseReports",
+      "description": "Search for expense reports by employee, date range, or status. Returns a list of expense reports matching the criteria.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "description": "Internal ID of the employee to filter by (optional)"
+          },
+          "dateFrom": {
+            "type": "string",
+            "description": "Start date for date range filter in MM/DD/YYYY format (optional)"
+          },
+          "dateTo": {
+            "type": "string",
+            "description": "End date for date range filter in MM/DD/YYYY format (optional)"
+          },
+          "status": {
+            "type": "string",
+            "description": "Status to filter by, such as Open, Pending Approval, Approved, or Paid In Full (optional)"
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "title": "Search Expense Reports",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "getExpenseReportDetails",
+      "description": "Get detailed information about a specific expense report including all expense line items, amounts, categories, and approval status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reportId": {
+            "type": "string",
+            "description": "The internal ID of the expense report to retrieve"
+          }
+        },
+        "required": ["reportId"]
+      },
+      "annotations": {
+        "title": "Get Expense Report Details",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "createExpenseReport",
+      "description": "Create a new expense report with line items. Use this to submit expenses for reimbursement or record company expenses.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "description": "Internal ID of the employee submitting the expense report"
+          },
+          "trandate": {
+            "type": "string",
+            "description": "Transaction date in MM/DD/YYYY format (optional, defaults to today)"
+          },
+          "memo": {
+            "type": "string",
+            "description": "Description or memo for the expense report (optional)"
+          },
+          "subsidiary": {
+            "type": "string",
+            "description": "Internal ID of the subsidiary (optional)"
+          },
+          "department": {
+            "type": "string",
+            "description": "Internal ID of the department (optional)"
+          },
+          "expenses": {
+            "type": "array",
+            "description": "Array of expense line items to add to the report",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "description": "Internal ID of the expense category (required for each line)"
+                },
+                "amount": {
+                  "type": "number",
+                  "description": "Amount of the expense (required for each line)"
+                },
+                "date": {
+                  "type": "string",
+                  "description": "Date of the expense in MM/DD/YYYY format (optional)"
+                },
+                "memo": {
+                  "type": "string",
+                  "description": "Description of the specific expense (optional)"
+                }
+              },
+              "required": ["category", "amount"]
+            }
+          }
+        },
+        "required": ["employeeId"]
+      },
+      "annotations": {
+        "title": "Create Expense Report",
+        "readOnlyHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "getExpenseCategories",
+      "description": "Get a list of all active expense categories available in the system. Use this to find valid category IDs for creating expense reports.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "title": "Get Expense Categories",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "getExpenseSummary",
+      "description": "Get a summary of expense reports for a given period, including totals, averages, and status breakdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dateFrom": {
+            "type": "string",
+            "description": "Start date for the summary period in MM/DD/YYYY format (optional)"
+          },
+          "dateTo": {
+            "type": "string",
+            "description": "End date for the summary period in MM/DD/YYYY format (optional)"
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "title": "Get Expense Summary",
+        "readOnlyHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

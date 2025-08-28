@@ -1,0 +1,49 @@
+Next Steps:
+Set up SDF CLI if you haven't already:
+bash
+npm install -g @oracle/suitecloud-cli
+Create your SDF project and place the files in the correct structure
+Deploy using SDF:
+bash
+suitecloud project:deploy
+Remember: Custom Tools can ONLY be deployed via SDF, not through the NetSuite UI. Your existing RESTlet remains a valid alternative if you prefer not to use SDF.
+
+
+
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<customtool scriptid="customtool_expense_reports">
+    <name>Expense Report MCP Tools</name>
+    <description>MCP tools for managing expense reports - search, view, create, and analyze expense reports through AI agents</description>
+    <script>customtool_expense_reports.js</script>
+    <toolschema>customtool_expense_reports_schema.json</toolschema>
+    
+    <!-- IMPORTANT: Use 'exposeto3rdpartyagents' (plural) not 'exposeto3rdpartyagent' -->
+    <exposeto3rdpartyagents>T</exposeto3rdpartyagents>
+    
+    <!-- Define minimum required permissions for this tool -->
+    <permissions>
+        <permission>
+            <permkey>TRAN_EXPREPT</permkey>
+            <permlevel>VIEW</permlevel>
+        </permission>
+        <permission>
+            <permkey>TRAN_EXPREPT</permkey>
+            <permlevel>CREATE</permlevel>
+        </permission>
+        <permission>
+            <permkey>LIST_EMPLOYEE</permkey>
+            <permlevel>VIEW</permlevel>
+        </permission>
+        <permission>
+            <permkey>LIST_EXPENSECATEGORY</permkey>
+            <permlevel>VIEW</permlevel>
+        </permission>
+        <permission>
+            <permkey>ADMI_CRMLIST</permkey>
+            <permlevel>VIEW</permlevel>
+        </permission>
+    </permissions>
+</customtool>
